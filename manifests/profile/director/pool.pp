@@ -14,7 +14,7 @@ class bareos::profile::director::pool {
     pool_type        => 'Backup',
     recycle          => true,
     auto_prune       => true,
-    volume_retention => '365 days',
+    volume_retention => '180 days',
     label_format     => 'Full-',
     cleaning_prefix  => 'CLN',
   }
