@@ -126,7 +126,7 @@ class bareos::repository (
         $url = "${scheme}${address}"
       }
       if $os  == 'Ubuntu' {
-        $location = "${url}xUbuntu_${osrelease}"
+        $location = "${url}Ubuntu_${osrelease}"
       } else {
         if $osmajrelease == '10' {
           $location = "${url}Debian_${osmajrelease}"
