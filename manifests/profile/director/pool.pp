@@ -1,5 +1,7 @@
 # == Class: bareos::profile::director::pool
 # Some default pools
+$full_volume_retention = lookup('role::bareos::slo::tape_reuse_after_days')
+
 class bareos::profile::director::pool {
   bareos::director::pool { 'Differential':
     pool_type        => 'Backup',
@@ -14,7 +16,7 @@ class bareos::profile::director::pool {
     pool_type        => 'Backup',
     recycle          => true,
     auto_prune       => true,
-    volume_retention => '180 days',
+    volume_retention => "'${full_volume_retention} days'",
     label_format     => 'Full-',
     cleaning_prefix  => 'CLN',
   }
